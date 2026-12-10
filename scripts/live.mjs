@@ -231,6 +231,7 @@ if (cmd === 'start') {
 } else if (cmd === 'sync') {
   const since = Date.now() - 5000;
   state.label = args[0];
+  state.mode = /dryRun:\s*true/.test(readFileSync(path.join(ROOT, '.github/asana-sync.yml'), 'utf8')) ? 'dry' : 'real';
   dispatch('asana-sync.yml');
   const s = await settle(since, 'manual sync');
   STEP_NAMES.sync = args[1] ?? 'Manual sync';
