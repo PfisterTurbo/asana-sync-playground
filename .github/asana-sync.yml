@@ -1,0 +1,15 @@
+# asana-github-sync settings. IDs are quoted so YAML keeps every digit.
+projectId: "1221398408584727"
+sections:
+  backlog: "1221398772712702"
+  readyForDev: "1221398713208126"
+  inProgress: "1221398464434006"
+  inReview: "1221398809515338"
+  changesRequested: "1221398715779970"
+  done: "1221398811616294"
+ciWorkflow: "CI"
+labels:
+  createTask: "asana"   # label an issue with this to make an Asana task
+  fromAsana: "from-asana"   # put on issues created from Asana
+customFields: auto   # auto = use PR status/Tests/PR link fields when the plan allows; off = status comment
+dryRun: true   # true = only log what would happen
