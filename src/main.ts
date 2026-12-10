@@ -88,6 +88,7 @@ async function main() {
     await core.summary.addRaw(table).write();
     core.setOutput('ok', String(r.ok));
     core.setOutput('task-id', r.task.gid);
+    core.info(`TASK | ${r.task.gid} | ${r.task.name}`);
     for (const x of r.rows) core.info(`${x.pass ? 'PASS' : 'FAIL'}  ${x.check}: expected "${x.expected}", got "${x.actual}"`);
     if (!r.ok) core.setFailed('Asana task does not match what was expected.');
     return;
@@ -110,6 +111,9 @@ async function main() {
   } finally {
     const what = prNumber ? `PR #${prNumber}` : github.context.eventName;
     await core.summary.addRaw(log.toMarkdown(`Asana sync — ${what}`, config.dryRun)).write();
+    // Machine-readable copy of the summary table, for the live-test and demo scripts.
+    for (const e of log.entries) core.info(`ACTION | ${e.outcome} | ${e.target} | ${e.action}`);
+    core.info(`ACTIONS TOTAL | ${log.changes.length}`);
   }
   if (log.hasErrors) core.setFailed('Some changes failed — see the job summary.');
 }

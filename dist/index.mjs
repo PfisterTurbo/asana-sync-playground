@@ -33258,6 +33258,7 @@ Not set up yet: \`${configPath}\` is missing. Nothing was done.
     await summary.addRaw(table).write();
     setOutput("ok", String(r.ok));
     setOutput("task-id", r.task.gid);
+    info(`TASK | ${r.task.gid} | ${r.task.name}`);
     for (const x of r.rows) info(`${x.pass ? "PASS" : "FAIL"}  ${x.check}: expected "${x.expected}", got "${x.actual}"`);
     if (!r.ok) setFailed("Asana task does not match what was expected.");
     return;
@@ -33277,6 +33278,8 @@ Not set up yet: \`${configPath}\` is missing. Nothing was done.
   } finally {
     const what = prNumber ? `PR #${prNumber}` : context2.eventName;
     await summary.addRaw(log.toMarkdown(`Asana sync \u2014 ${what}`, config.dryRun)).write();
+    for (const e of log.entries) info(`ACTION | ${e.outcome} | ${e.target} | ${e.action}`);
+    info(`ACTIONS TOTAL | ${log.changes.length}`);
   }
   if (log.hasErrors) setFailed("Some changes failed \u2014 see the job summary.");
 }
