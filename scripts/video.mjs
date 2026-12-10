@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns the raw screen recording of `npm run demo` into the finished video.
 //
-//   npm run video -- "<recording.mov>" [--offset <seconds>] [--start <time>] [--check] [--no-open]
+//   npm run video -- "<recording.mov>" [--offset <seconds>] [--start <time>] [--crop x,y,w,h] [--check] [--no-open]
 //
 // It reads demo/timeline.json (written by the demo) to know what happened when:
 //   * waits for GitHub Actions are sped up 4–8× (chosen so the video stays under 2 minutes),
@@ -42,6 +42,7 @@ const offset = Number(flag('--offset') ?? 0);
 const startArg = flag('--start');
 const timelineArg = flag('--timeline');
 const outArg = flag('--out');
+const crop = flag('--crop'); // x,y,w,h in recording pixels, e.g. to cut browser toolbars
 const checkOnly = argv.includes('--check');
 const noOpen = argv.includes('--no-open');
 const recording = argv.find((a) => !a.startsWith('--'));
@@ -196,7 +197,7 @@ function encodeAll(crf) {
   segments.forEach((g, i) => {
     const out = path.join(WORKDIR, `part-${String(i + 1).padStart(3, '0')}.mp4`);
     const outDur = (g.to - g.from) / g.speed;
-    const vf = `[0:v]setpts=(PTS-STARTPTS)/${g.speed},fps=${FPS},scale=${W}:${H2}:force_original_aspect_ratio=decrease:flags=lanczos,`
+    const vf = `[0:v]${crop ? `crop=${crop.split(',')[2]}:${crop.split(',')[3]}:${crop.split(',')[0]}:${crop.split(',')[1]},` : ''}setpts=(PTS-STARTPTS)/${g.speed},fps=${FPS},scale=${W}:${H2}:force_original_aspect_ratio=decrease:flags=lanczos,`
       + `pad=${W}:${H2}:(ow-iw)/2:(oh-ih)/2:color=0x0d1117,setsar=1[v];[1:v]setsar=1[c];[v][c]vstack=inputs=2:shortest=1[o]`;
     run('ffmpeg', ['-y', '-v', 'error', ...(hw ? ['-hwaccel', 'videotoolbox'] : []), '-ss', g.from.toFixed(3), '-t', (g.to - g.from).toFixed(3), '-i', recording,
       '-loop', '1', '-framerate', String(FPS), '-i', g.bar, '-filter_complex', vf, '-map', '[o]', '-t', outDur.toFixed(3), ...x264(crf), out]);

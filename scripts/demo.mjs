@@ -9,7 +9,7 @@
 // step 1, so you can drag the card to "Ready for dev" yourself.
 // Everything it does is written to demo/timeline.json, which `npm run video` uses
 // to speed up the waits and add the caption bars.
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import {
@@ -66,8 +66,16 @@ function header(step, title, plain) {
 const did = (s) => out(`  ${c.green('✓')} ${s}`);
 const info = (s) => out(`  ${c.dim('·')} ${s}`);
 
-function ask(question) {
-  if (process.env.DEMO_NO_PAUSE) return Promise.resolve(''); // rehearsal: the card is already in Ready for dev
+async function ask(question, gate = 'enter') {
+  if (process.env.DEMO_NO_PAUSE) return ''; // rehearsal: the card is already in Ready for dev
+  const go = process.env.DEMO_GO_FILE; // unattended run: someone else creates this file to continue
+  if (go) {
+    writeFileSync(`${go}.waiting`, gate);
+    while (!existsSync(go)) await sleep(300);
+    rmSync(go, { force: true });
+    rmSync(`${go}.waiting`, { force: true });
+    return '';
+  }
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   return new Promise((resolve) => rl.question(question, (a) => { rl.close(); resolve(a); }));
 }
@@ -152,7 +160,7 @@ async function step1() {
   out(`     then press ${c.bold('Enter')} here.`);
   out();
   const pauseStart = Date.now();
-  await ask('  ');
+  await ask('  ', 'move the card');
   timeline.events.push({ type: 'pause', start: pauseStart, end: Date.now(), why: 'Tyler drags the card' });
   saveTl();
   process.stdout.write(`${ESC}1A${ESC}2K`);
@@ -266,6 +274,7 @@ try {
   await step1();
   await step2();
   await step3();
+  if (process.env.DEMO_GO_FILE) await ask('', 'scroll the board right'); // unattended run: time to scroll to the later columns
   await review(4, 'request_changes', 'Step 4 · Changes requested', `A reviewer asks for changes on PR #${st.pr}.`);
   await step5();
   await review(6, 'approve', 'Step 6 · Approved', `The reviewer approves PR #${st.pr}.`);

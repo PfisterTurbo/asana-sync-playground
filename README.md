@@ -86,9 +86,27 @@ dryRun: true                # true = only log what would happen
 |---|---|
 | `asana-sync.yml` | The sync itself: on PR, review, CI, and issue events, every 15 minutes, and manually (optional PR number). |
 | `asana-setup.yml` | One-time setup of the Asana project (see step 4). |
-| `ci.yml` | Fake tests on PRs: about 20 seconds; fails if the file `demo/fail` exists. |
+| `ci.yml` | Fake tests on PRs: about 15 seconds; fails if the file `demo/fail` exists. |
 | `demo-reviewer.yml` | Approves or requests changes as `github-actions[bot]`, then syncs that PR. No second GitHub account needed. |
 | `asana-verify.yml` | Reads one task from Asana and passes or fails. Used by the live test. |
+
+## Demo video
+
+`npm run demo` runs steps 1–7 live on one Asana task (default “Add CSV export”, which must be in Backlog).
+It shows a big caption for each step, does the GitHub side itself, waits for GitHub Actions, and lists
+what the tool changed in Asana. It pauses once, in step 1, for you to drag the card to “Ready for dev”.
+It writes `demo/timeline.json` with the time of every step, wait and Asana change.
+
+`npm run video -- "<screen recording>"` makes `demo/asana-github-sync-demo.mp4` from your recording:
+a 3-second title card, caption bars, waits sped up 4–8×, H.264 1080p, under 2 minutes and 25 MB.
+If the captions look early or late, add `--offset <seconds>`; `--check` saves a few frames to `demo/work/` to check the timing.
+It needs ffmpeg and Python with Pillow (the captions are drawn as images).
+
+The finished video is `demo/asana-github-sync-demo.mp4` (1:51, 1080p, 3.3 MB). It was made unattended:
+the board was open in its own Chrome window, captured twice a second with `screencapture -l <window id>`
+(so other windows could not get in the way), while `DEMO_GO_FILE=… npm run demo -- "Add PDF export"` ran the steps.
+The frames were cropped to the board and joined by their capture times, then edited with
+`npm run video -- demo/raw2/board.mp4 --start <first frame time>`.
 
 ## For developers
 

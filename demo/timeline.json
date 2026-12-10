@@ -1,0 +1,306 @@
+{
+  "task": "Add PDF export",
+  "repo": "PfisterTurbo/asana-sync-playground",
+  "startedAt": "2026-12-10T21:02:34.580Z",
+  "endedAt": "2026-12-10T21:10:28.958Z",
+  "events": [
+    {
+      "type": "start",
+      "t": 1796936554586
+    },
+    {
+      "type": "caption",
+      "t": 1796936554587,
+      "step": 0,
+      "total": 7,
+      "text": "Our GitHub Action keeps this Asana board in sync with GitHub, both ways"
+    },
+    {
+      "type": "focus",
+      "start": 1796936554587,
+      "end": 1796936559589,
+      "why": "intro"
+    },
+    {
+      "type": "caption",
+      "t": 1796936559593,
+      "step": 1,
+      "total": 7,
+      "text": "Move the card to “Ready for dev” → the tool creates a GitHub issue and a branch"
+    },
+    {
+      "type": "pause",
+      "start": 1796936559594,
+      "end": 1796936572849,
+      "why": "Tyler drags the card"
+    },
+    {
+      "type": "change",
+      "t": 1796936595000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48646877477",
+      "actions": [
+        "done | Branch asana-1221401343376442-add-pdf-export | create from main",
+        "done | Asana \"Add PDF export\" | create GitHub issue \"Add PDF export\"",
+        "done | Asana \"Add PDF export\" | comment with the issue and branch links"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936575242,
+      "end": 1796936617133,
+      "label": "Asana sync: new “Ready for dev” tasks"
+    },
+    {
+      "type": "focus",
+      "start": 1796936618150,
+      "end": 1796936622150,
+      "why": "step 1 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936622153,
+      "step": 2,
+      "total": 7,
+      "text": "A developer opens a draft pull request → In progress · PR status Draft · tests run"
+    },
+    {
+      "type": "change",
+      "t": 1796936644000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647058527",
+      "actions": [
+        "done | Asana \"Add PDF export\" | move to \"In progress\"",
+        "done | Asana \"Add PDF export\" | set fields: PR status = Draft, Tests = Running, PR link = https://github.com/PfisterTurbo/asana-sync-playground/pull/14"
+      ]
+    },
+    {
+      "type": "change",
+      "t": 1796936666000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647136840",
+      "actions": [
+        "done | Asana \"Add PDF export\" | set fields: Tests = Passing"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936627206,
+      "end": 1796936689853,
+      "label": "sync + CI tests"
+    },
+    {
+      "type": "focus",
+      "start": 1796936689854,
+      "end": 1796936692857,
+      "why": "step 2 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936692858,
+      "step": 3,
+      "total": 7,
+      "text": "The PR is marked ready for review → the card moves to In review"
+    },
+    {
+      "type": "change",
+      "t": 1796936708000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647263404",
+      "actions": [
+        "done | Asana \"Add PDF export\" | move to \"In review\"",
+        "done | Asana \"Add PDF export\" | set fields: PR status = In review"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936693840,
+      "end": 1796936730498,
+      "label": "sync"
+    },
+    {
+      "type": "focus",
+      "start": 1796936730499,
+      "end": 1796936733501,
+      "why": "step 3 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936744678,
+      "step": 4,
+      "total": 7,
+      "text": "A reviewer asks for changes → the card moves to Changes requested"
+    },
+    {
+      "type": "change",
+      "t": 1796936760000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647428218",
+      "actions": [
+        "done | Asana \"Add PDF export\" | move to \"Changes requested\"",
+        "done | Asana \"Add PDF export\" | set fields: PR status = Changes requested"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936746999,
+      "end": 1796936785040,
+      "label": "review + sync"
+    },
+    {
+      "type": "focus",
+      "start": 1796936785041,
+      "end": 1796936788044,
+      "why": "step 4 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936788046,
+      "step": 5,
+      "total": 7,
+      "text": "A commit breaks the tests → Tests: Failing"
+    },
+    {
+      "type": "change",
+      "t": 1796936809000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647590877",
+      "actions": [
+        "done | Asana \"Add PDF export\" | set fields: Tests = Running"
+      ]
+    },
+    {
+      "type": "change",
+      "t": 1796936831000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647668076",
+      "actions": [
+        "done | Asana \"Add PDF export\" | set fields: Tests = Failing"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936790668,
+      "end": 1796936857682,
+      "label": "sync + CI tests"
+    },
+    {
+      "type": "focus",
+      "start": 1796936857683,
+      "end": 1796936860184,
+      "why": "step 5a result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936860185,
+      "step": 5,
+      "total": 7,
+      "text": "The developer pushes a fix → Tests: Passing again"
+    },
+    {
+      "type": "change",
+      "t": 1796936878000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647821100",
+      "actions": [
+        "done | Asana \"Add PDF export\" | set fields: Tests = Running"
+      ]
+    },
+    {
+      "type": "change",
+      "t": 1796936908000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48647899057",
+      "actions": [
+        "done | Asana \"Add PDF export\" | set fields: Tests = Passing"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936862516,
+      "end": 1796936937426,
+      "label": "sync + CI tests"
+    },
+    {
+      "type": "focus",
+      "start": 1796936937426,
+      "end": 1796936940428,
+      "why": "step 5b result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936940428,
+      "step": 6,
+      "total": 7,
+      "text": "The reviewer approves → PR status Approved + an “Approved by” comment"
+    },
+    {
+      "type": "change",
+      "t": 1796936954000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48648051300",
+      "actions": [
+        "done | Asana \"Add PDF export\" | comment: \"👍 Approved by @github-actions[bot] on PR #14\"",
+        "done | Asana \"Add PDF export\" | move to \"In review\"",
+        "done | Asana \"Add PDF export\" | set fields: PR status = Approved"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936942753,
+      "end": 1796936979244,
+      "label": "review + sync"
+    },
+    {
+      "type": "focus",
+      "start": 1796936979244,
+      "end": 1796936982246,
+      "why": "step 6 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796936982247,
+      "step": 7,
+      "total": 7,
+      "text": "The PR is merged → the card moves to Done and is marked complete"
+    },
+    {
+      "type": "change",
+      "t": 1796936999000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48648196059",
+      "actions": [
+        "done | Asana \"Add PDF export\" | move to \"Done\"",
+        "done | Asana \"Add PDF export\" | mark complete",
+        "done | Asana \"Add PDF export\" | comment: \"✅ Merged: PR #14 “Add PDF export” — https://github.com/PfisterTurbo/asana-sync-playground/pull/14\"",
+        "done | Asana \"Add PDF export\" | set fields: PR status = Merged"
+      ]
+    },
+    {
+      "type": "change",
+      "t": 1796936999000,
+      "run": "https://github.com/PfisterTurbo/asana-sync-playground/actions/runs/48648199756",
+      "actions": [
+        "done | Asana \"Add PDF export\" | mark complete"
+      ]
+    },
+    {
+      "type": "wait",
+      "start": 1796936988730,
+      "end": 1796937020953,
+      "label": "sync"
+    },
+    {
+      "type": "focus",
+      "start": 1796937020954,
+      "end": 1796937023956,
+      "why": "step 7 result"
+    },
+    {
+      "type": "caption",
+      "t": 1796937023956,
+      "step": 0,
+      "total": 7,
+      "text": "Backlog → Done, kept up to date by the tool. Nobody touched Asana after step 1"
+    },
+    {
+      "type": "focus",
+      "start": 1796937023956,
+      "end": 1796937028957,
+      "why": "outro"
+    },
+    {
+      "type": "end",
+      "t": 1796937028957
+    }
+  ]
+}
