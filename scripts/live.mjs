@@ -130,14 +130,18 @@ async function step(n) {
         dry ? taskExpect({ section: 'Ready for dev' }) : taskExpect({ section: 'Changes requested', prStatus: 'Changes requested' }),
         [dry ? /^dry-run .*move to "Changes requested"/ : /^done .*move to "Changes requested"/]);
     }
-    case '5': {
+    case '5':
+      await step('5a');
+      return step('5b');
+    case '5a': {
       commitToBranch(state.branch, 'Add demo/fail (tests should fail)', (dir) => writeFile(dir, 'demo/fail', 'make CI fail\n'));
-      let s = await settle(since, 'commit with demo/fail');
-      await record('5a', s, dry ? taskExpect({ section: 'Ready for dev' }) : taskExpect({ tests: 'Failing' }),
+      const s = await settle(since, 'commit with demo/fail');
+      return record('5a', s, dry ? taskExpect({ section: 'Ready for dev' }) : taskExpect({ tests: 'Failing' }),
         [dry ? /^dry-run .*Tests( =|) ?failing/i : /^done .*Tests( =|) ?failing/i], false, ['CI']);
-      const since2 = Date.now() - 5000;
-      commitToBranch(state.branch, 'Remove demo/fail', (dir) => rmSync(path.join(dir, 'demo/fail')));
-      s = await settle(since2, 'commit removing demo/fail');
+    }
+    case '5b': {
+      commitToBranch(state.branch, 'Remove demo/fail', (dir) => rmSync(path.join(dir, 'demo/fail'), { force: true }));
+      const s = await settle(since, 'commit removing demo/fail');
       return record('5b', s, dry ? taskExpect({ section: 'Ready for dev' }) : taskExpect({ tests: 'Passing' }),
         [dry ? /^dry-run .*Tests( =|) ?passing/i : /^done .*Tests( =|) ?passing/i]);
     }

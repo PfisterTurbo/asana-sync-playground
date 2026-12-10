@@ -81,13 +81,18 @@ export function dispatch(workflow, fields = {}) {
   return m[1];
 }
 
-export function watch(id) {
-  try {
-    sh('gh', ['run', 'watch', String(id), '--repo', REPO, '--exit-status', '--interval', '4']);
-  } catch {
-    /* a failing run is reported by its conclusion below */
+export async function watch(id) {
+  // Poll until GitHub marks the run completed (gh run watch can return early).
+  for (let i = 0; i < 200; i++) {
+    try {
+      const r = JSON.parse(gh('run', 'view', String(id), '--repo', REPO, '--json', 'conclusion,status,url'));
+      if (r.status === 'completed') return r;
+    } catch {
+      /* not visible yet */
+    }
+    await sleep(4000);
   }
-  return JSON.parse(gh('run', 'view', String(id), '--repo', REPO, '--json', 'conclusion,status,url'));
+  throw new Error(`run ${id} did not finish`);
 }
 
 export async function runLog(id) {
@@ -127,7 +132,7 @@ export async function verify(expect) {
     tests: expect.tests,
     comment: expect.comment,
   });
-  const r = watch(id);
+  const r = await watch(id);
   const log = await runLog(id);
   const checks = [...new Set(log.split('\n').map((l) => l.match(/\s((?:PASS|FAIL)\s{2}.*)$/)?.[1]).filter(Boolean))];
   const taskLine = log.split('\n').map((l) => l.match(/TASK \| (\d+) \| (.*)$/)).find(Boolean);
@@ -154,7 +159,7 @@ export function commitToBranch(branch, message, change) {
   git('checkout', '-q', '-B', branch, `origin/${branch}`);
   change(dir);
   git('add', '-A');
-  git('commit', '-q', '-m', message);
+  git('commit', '-q', '--allow-empty', '-m', message);
   git('push', '-q', 'origin', `HEAD:${branch}`);
 }
 

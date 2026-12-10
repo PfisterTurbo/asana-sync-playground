@@ -11,5 +11,5 @@ ciWorkflow: "CI"
 labels:
   createTask: "asana"   # label an issue with this to make an Asana task
   fromAsana: "from-asana"   # put on issues created from Asana
-customFields: auto   # auto = use PR status/Tests/PR link fields when the plan allows; off = status comment
-dryRun: true   # true = only log what would happen
+customFields: off   # auto = use PR status/Tests/PR link fields when the plan allows; off = status comment
+dryRun: false   # true = only log what would happen
