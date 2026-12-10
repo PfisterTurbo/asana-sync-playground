@@ -5,7 +5,9 @@
   "scripts": {
     "build": "esbuild src/main.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.mjs --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo": "node scripts/demo.mjs",
+    "video": "node scripts/video.mjs"
   },
   "license": "MIT",
   "type": "module",

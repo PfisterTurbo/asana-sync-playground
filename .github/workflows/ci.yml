@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Fake tests (about 20 seconds)
+      - name: Fake tests (about 15 seconds)
         run: |
           echo "Running fake tests..."
-          sleep 20
+          sleep 15
           if [ -f demo/fail ]; then
             echo "demo/fail exists, so the tests fail on purpose."
             exit 1
