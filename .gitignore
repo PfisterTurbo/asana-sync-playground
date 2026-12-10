@@ -1,0 +1,7 @@
+node_modules/
+demo/*.mov
+demo/*.mp4
+demo/raw/
+demo/work/
+.DS_Store
+PROGRESS.md

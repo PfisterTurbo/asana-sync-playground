@@ -1,0 +1,27 @@
+{
+  "name": "asana-github-sync",
+  "version": "0.1.0",
+  "description": "GitHub Action that keeps Asana tasks and GitHub PRs/issues in sync via the Asana REST API",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.mjs --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

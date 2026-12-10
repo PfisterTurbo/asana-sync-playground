@@ -1,0 +1,43 @@
+name: Asana verify
+
+# Reads one Asana task and passes only if it matches. Leave a box empty to skip that check.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task ID or exact task name
+        required: true
+      section:
+        description: Expected section, e.g. In review
+        default: ""
+      completed:
+        description: Expected completed (true / false)
+        default: ""
+      pr-status:
+        description: Expected PR status (Draft, In review, Changes requested, Approved, Merged, Closed)
+        default: ""
+      tests:
+        description: Expected Tests (Running, Passing, Failing)
+        default: ""
+      comment:
+        description: Some comment must contain this text
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          mode: verify
+          asana-token: ${{ secrets.ASANA_TOKEN }}
+          task: ${{ inputs.task }}
+          expect-section: ${{ inputs.section }}
+          expect-completed: ${{ inputs.completed }}
+          expect-pr-status: ${{ inputs.pr-status }}
+          expect-tests: ${{ inputs.tests }}
+          expect-comment: ${{ inputs.comment }}

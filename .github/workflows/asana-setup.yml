@@ -1,0 +1,28 @@
+name: Asana setup
+
+on:
+  workflow_dispatch:
+    inputs:
+      project-name:
+        description: Asana project to create or reuse
+        default: GitHub Sync Playground
+      workspace:
+        description: Asana workspace name (only needed if the account has more than one)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          mode: setup
+          asana-token: ${{ secrets.ASANA_TOKEN }}
+          project-name: ${{ inputs.project-name }}
+          workspace: ${{ inputs.workspace }}
+          ci-workflow: CI

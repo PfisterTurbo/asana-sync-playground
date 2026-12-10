@@ -1,0 +1,62 @@
+name: asana-github-sync
+description: Keeps Asana tasks and GitHub pull requests/issues in sync using the Asana REST API.
+author: PfisterTurbo
+inputs:
+  mode:
+    description: "sync (default: react to the event), reconcile (one PR), setup (create the Asana project) or verify (check a task)"
+    default: sync
+  asana-token:
+    description: Asana personal access token. Pass secrets.ASANA_TOKEN; never hard-code it.
+    required: true
+  github-token:
+    description: Token for GitHub API calls.
+    default: ${{ github.token }}
+  config-path:
+    description: Path to the settings file.
+    default: .github/asana-sync.yml
+  dry-run:
+    description: "Override the config's dryRun: 'true' or 'false'. Empty = use the config."
+    default: ""
+  pr-number:
+    description: Reconcile only this pull request (manual runs and reconcile mode).
+    default: ""
+  project-name:
+    description: (setup) Asana project to create or reuse.
+    default: GitHub Sync Playground
+  workspace:
+    description: (setup) Asana workspace name, if the account has more than one.
+    default: ""
+  ci-workflow:
+    description: (setup) Name of the CI workflow to read test results from.
+    default: CI
+  task:
+    description: (verify) Task ID or exact task name.
+    default: ""
+  expect-section:
+    description: (verify) Expected section name, e.g. "In review".
+    default: ""
+  expect-completed:
+    description: (verify) "true" or "false".
+    default: ""
+  expect-pr-status:
+    description: (verify) Draft, In review, Changes requested, Approved, Merged or Closed.
+    default: ""
+  expect-tests:
+    description: (verify) Running, Passing or Failing.
+    default: ""
+  expect-pr-link:
+    description: (verify) Expected PR URL.
+    default: ""
+  expect-comment:
+    description: (verify) Some comment on the task must contain this text.
+    default: ""
+outputs:
+  config:
+    description: (setup) The finished asana-sync.yml.
+  ok:
+    description: (verify) "true" if every check passed.
+  task-id:
+    description: (verify) The task's ID.
+runs:
+  using: node24
+  main: dist/index.mjs

@@ -1,0 +1,47 @@
+name: Demo reviewer
+
+# Submits a review as github-actions[bot], so no second GitHub account is needed.
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+# Reviews made with GITHUB_TOKEN don't trigger other workflows, so this then runs
+# the sync for that PR itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: Pull request number
+        required: true
+      decision:
+        description: Review decision
+        type: choice
+        options: [approve, request_changes]
+        default: approve
+
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read
+  issues: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Submit the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr-number }}
+          DECISION: ${{ inputs.decision }}
+        run: |
+          if [ "$DECISION" = "approve" ]; then
+            gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --approve --body "Looks good to me (demo reviewer)."
+          else
+            gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --request-changes --body "Please make a change before merging (demo reviewer)."
+          fi
+      - name: Sync this PR to Asana
+        uses: ./
+        with:
+          mode: reconcile
+          asana-token: ${{ secrets.ASANA_TOKEN }}
+          pr-number: ${{ inputs.pr-number }}
