@@ -102,11 +102,12 @@ a 3-second title card, caption bars, waits sped up 4–8×, H.264 1080p, under 2
 If the captions look early or late, add `--offset <seconds>`; `--check` saves a few frames to `demo/work/` to check the timing.
 It needs ffmpeg and Python with Pillow (the captions are drawn as images).
 
-The finished video is `demo/asana-github-sync-demo.mp4` (1:51, 1080p, 3.3 MB). It was made unattended:
-the board was open in its own Chrome window, captured twice a second with `screencapture -l <window id>`
-(so other windows could not get in the way), while `DEMO_GO_FILE=… npm run demo -- "Add PDF export"` ran the steps.
-The frames were cropped to the board and joined by their capture times, then edited with
-`npm run video -- demo/raw2/board.mp4 --start <first frame time>`.
+The short video in `demo/asana-github-sync-demo.mp4` (1:10, 1080p, 2 MB) is a side-by-side recording: GitHub
+on the left, the Asana task on the right. A pull request is opened and later merged on GitHub, and the
+Asana task updates itself each time. To make one like it, open each page in its own Chrome window, run
+`python3 scripts/capture_windows.py <folder> <stop file> <GitHub window id> <Asana window id>` while you
+click, then `python3 scripts/split_video.py <folder> demo/asana-github-sync-demo.mp4` (set the times of
+each part in the `segs` list near the end of that script).
 
 ## For developers
 
